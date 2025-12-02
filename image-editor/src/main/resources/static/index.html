@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Graphic Editor</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="sidebar">
+    <h3>📂 Проект</h3>
+    <input type="file" id="fileInput" accept="image/*">
+    <button onclick="upload()">📤 Завантажити</button>
+    <div class="row">
+        <button class="warning" onclick="undoAction()">↩ Undo</button>
+        <button class="warning" onclick="redoAction()">↪ Redo</button>
+    </div>
+    
+    <hr>
+    <h3>💾 Експорт</h3>
+    <div class="row">
+        <select id="saveFormat" onchange="toggleQuality()">
+            <option value="png">PNG</option>
+            <option value="jpg">JPG</option>
+            <option value="bmp">BMP</option>
+            <option value="gif">GIF</option>
+            <option value="wbmp">WBMP</option>
+        </select>
+    </div>
+    <div class="row" id="qualityRow" style="display:none;">
+        <label>Якість:</label>
+        <input type="range" id="qualityRange" min="1" max="10" value="9">
+    </div>
+    <button onclick="downloadImage()" class="active" style="margin-top:5px;">⬇ Скачати</button>
+
+    <hr>
+    <h3>🖌️ Інструменти</h3>
+    <div class="row">
+        <button class="tool active" onclick="setTool('brush')" id="btn-brush">Пензлик</button>
+        <button class="tool" onclick="setTool('eraser')" id="btn-eraser">Гумка</button>
+    </div>
+
+    <hr>
+    <h3>📐 Геометрія</h3>
+    <div class="grid-2">
+        <button onclick="quickRotate(90)">↻ +90°</button>
+        <button onclick="quickRotate(-90)">↺ -90°</button>
+    </div>
+
+    <div style="margin-top: 10px; font-weight: bold; font-size: 0.9em; color:#555">Ручне налаштування:</div>
+    <div class="row">
+        <label>Кут:</label>
+        <input type="range" id="rotateRange" min="-180" max="180" value="0" oninput="previewTransform()">
+        <span id="rotateVal" class="val-display">0°</span>
+    </div>
+    <div class="row">
+        <label>Ширина:</label>
+        <input type="range" id="scaleXRange" min="10" max="200" value="100" oninput="previewTransform()">
+        <span id="scaleXVal" class="val-display">100%</span>
+    </div>
+    <div class="row">
+        <label>Висота:</label>
+        <input type="range" id="scaleYRange" min="10" max="200" value="100" oninput="previewTransform()">
+        <span id="scaleYVal" class="val-display">100%</span>
+    </div>
+    
+    <button onclick="applyVisualTransform()" style="margin-top: 8px;">✅ Застосувати зміни</button>
+    <button onclick="resetControls()" style="margin-top: 5px; background: #6c757d; font-size: 0.8em">Скинути повзунки</button>
+
+    <hr>
+    <h3>✂️ Кадрування</h3>
+    <button id="btn-start-crop" class="crop-btn" onclick="startCropMode()">Ввімкнути рамку</button>
+    <div id="crop-actions" class="row">
+        <button onclick="confirmCrop()" class="active">✅ Обрізати</button>
+        <button onclick="stopCropMode()" class="danger">❌ Відміна</button>
+    </div>
+
+    <hr>
+    <h3>✨ Фільтри</h3>
+    <button onclick="apply('grayscale')">Чорно-білий</button>
+    <button onclick="apply('invert')">Інверсія</button>
+
+    <hr>
+    <button class="danger" onclick="archive()">🔒 Архівувати</button>
+
+    <div id="status-msg"></div>
+</div>
+
+<div class="workspace">
+    <span id="p" style="color:#eee">Завантажте фото...</span>
+    <div id="layer-stack">
+        <img id="bg-layer">
+        <canvas id="draw-layer"></canvas>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+<script src="js/script.js"></script>
+
+</body>
+</html>

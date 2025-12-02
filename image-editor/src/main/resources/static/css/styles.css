@@ -1,0 +1,87 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #e9ecef;
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    height: 100vh;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 290px;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-shrink: 0;
+    overflow-y: auto;
+}
+
+h3 { margin: 5px 0; font-size: 1.1em; color: #333; }
+hr { border: 0; border-top: 1px solid #ddd; width: 100%; margin: 5px 0; }
+
+button {
+    padding: 8px;
+    border: none;
+    border-radius: 6px;
+    background-color: #007bff;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+    width: 100%;
+}
+button:hover { background-color: #0056b3; }
+
+.row { display: flex; gap: 5px; align-items: center; margin-bottom: 2px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+
+label { font-size: 0.85em; color: #555; width: 60px; }
+input[type="range"] { flex: 1; cursor: pointer; height: 5px; }
+.val-display { font-size: 0.8em; color: #333; width: 35px; text-align: right; }
+select { width: 100%; padding: 5px; border-radius: 4px; border: 1px solid #ccc; }
+
+.active { background: #28a745; }
+.warning { background: #ffc107; color: #333; }
+.danger { background: #dc3545; }
+.crop-btn { background: #6f42c1; }
+button.tool { background-color: #6c757d; }
+button.tool.active { background-color: #28a745; box-shadow: 0 0 5px rgba(0,0,0,0.3); }
+
+/* Workspace */
+.workspace { 
+    flex: 1; 
+    background: #555; /* Темний фон */
+    border-radius: 12px; 
+    overflow: auto; 
+    position: relative; 
+    display: flex;
+    align-items: flex-start; 
+    justify-content: center;
+    padding: 40px; 
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.3);
+}
+
+#layer-stack { 
+    position: relative; 
+    line-height: 0; 
+    width: fit-content; 
+    display: none; 
+    box-shadow: 0 0 20px rgba(0,0,0,0.5); 
+    background-image: radial-gradient(#ddd 1px, white 1px); 
+    background-size: 20px 20px;
+    margin: auto;
+    transform-origin: center center;
+}
+
+#bg-layer { display: block; max-width: none; height: auto; position: relative; z-index: 1; pointer-events: none; } 
+#draw-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 10; cursor: crosshair; }
+
+#status-msg { color: #dc3545; font-size: 0.9em; text-align: center; min-height: 20px; margin-top: 10px;}
+#crop-actions { display: none; }
